@@ -639,3 +639,42 @@ textarea {
     height: 190px;
   }
 }
+
+/* Contact Form */
+.contact-box {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.contact-form label {
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-top: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fcfaf7;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .contact-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

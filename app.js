@@ -85,16 +85,53 @@ function navigate(page) {
 
   main.classList.remove("full-bleed");
 
-  if (page === "Contact Us") {
-    main.innerHTML = `
-      <div class="detail-box">
-        <h2>Contact Lemmer Ranch</h2>
-        <p class="meta">Edgar, WI 54426 (Marathon County)</p>
-        <p style="margin-bottom: 14px;">Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Reach out anytime.</p>
-        <p><strong>Email:</strong> <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a></p>
-      </div>
-    `;
-  } else if (page === "Gallery") {
+	if (page === "Contact Us") {
+		main.innerHTML = `
+		  <div class="detail-box contact-box">
+			<h2>Contact Lemmer Ranch</h2>
+			<p class="meta">Edgar, WI 54426 (Marathon County)</p>
+			<p style="margin-bottom: 18px;">
+			  Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Send us a message below.
+			</p>
+
+			<form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
+			  <!-- FormSubmit settings -->
+			  <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
+			  <input type="hidden" name="_template" value="table" />
+			  <input type="hidden" name="_captcha" value="false" />
+			  <input type="text" name="_honey" style="display:none" />
+
+			  <div class="form-grid">
+				<label>
+				  Your Name *
+				  <input type="text" name="name" required placeholder="John Doe" />
+				</label>
+				<label>
+				  Email Address *
+				  <input type="email" name="email" required placeholder="you@example.com" />
+				</label>
+			  </div>
+
+			  <label style="display:block; margin-top:12px;">
+				Phone (optional)
+				<input type="tel" name="phone" placeholder="(715) 555-0123" />
+			  </label>
+
+			  <label style="display:block; margin-top:12px;">
+				Message *
+				<textarea name="message" rows="5" required placeholder="Tell us what you're looking for..."></textarea>
+			  </label>
+
+			  <button type="submit" class="btn-primary" style="margin-top:16px;">Send Message</button>
+			</form>
+
+			<p class="muted" style="margin-top: 18px; margin-bottom: 0;">
+			  Or email us directly at <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>
+			</p>
+		  </div>
+		`;
+	  }
+	else if (page === "Gallery") {
     const photos = ranchData.cattle.filter((c) => c.photo);
     main.innerHTML = `
       <h2 style="margin-bottom:16px; color:var(--brand-dark);">Ranch Gallery</h2>
