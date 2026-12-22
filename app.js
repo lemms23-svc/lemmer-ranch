@@ -2,6 +2,7 @@ let ranchData = { ancestors: {}, cattle: [] };
 let currentPage = "Home";
 
 const heroSlides = [
+  "images/pasture-hero-1.jpg",
   "https://placehold.co/1600x900/3b2f2f/f5efe6?text=Add+Pasture+Hero+Photo+1",
   "https://placehold.co/1600x900/4a3b32/f5efe6?text=Add+Pasture+Hero+Photo+2",
   "https://placehold.co/1600x900/2f3b32/f5efe6?text=Add+Pasture+Hero+Photo+3"
