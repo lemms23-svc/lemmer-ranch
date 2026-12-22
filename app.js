@@ -130,6 +130,47 @@ function navigate(page) {
 			</p>
 		  </div>
 		`;
+		const form = document.querySelector(".contact-form");
+		if (form) {
+		  form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const btn = form.querySelector("button[type='submit']");
+			const originalText = btn.textContent;
+			btn.disabled = true;
+			btn.textContent = "Sending...";
+
+			let status = form.querySelector(".form-status");
+			if (!status) {
+			  status = document.createElement("p");
+			  status.className = "form-status";
+			  status.style.marginTop = "12px";
+			  form.appendChild(status);
+			}
+
+			try {
+			  const res = await fetch("https://formsubmit.co/ajax/lemmerranch@gmail.com", {
+				method: "POST",
+				headers: { Accept: "application/json" },
+				body: new FormData(form)
+			  });
+			  const data = await res.json();
+			  if (res.ok) {
+				status.textContent = "Thanks! Your message has been sent to Lemmer Ranch.";
+				status.style.color = "#2e6b3e";
+				form.reset();
+			  } else {
+				status.textContent = data.message || "Something went wrong. Please email lemmerranch@gmail.com directly.";
+				status.style.color = "#8b1e24";
+			  }
+			} catch (err) {
+			  status.textContent = "Could not send right now. Please email lemmerranch@gmail.com directly.";
+			  status.style.color = "#8b1e24";
+			} finally {
+			  btn.disabled = false;
+			  btn.textContent = originalText;
+			}
+		  });
+		}
 	  }
 	else if (page === "Gallery") {
     const photos = ranchData.cattle.filter((c) => c.photo);
