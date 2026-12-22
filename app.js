@@ -221,4 +221,14 @@ document.getElementById("adminForm").addEventListener("submit", (e) => {
   out.classList.remove("hidden");
 });
 
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("mainNav").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.remove("open");
+  });
+});
+
 loadData();
