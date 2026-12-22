@@ -86,92 +86,52 @@ function navigate(page) {
   main.classList.remove("full-bleed");
 
 	if (page === "Contact Us") {
-		main.innerHTML = `
-		  <div class="detail-box contact-box">
-			<h2>Contact Lemmer Ranch</h2>
-			<p class="meta">Edgar, WI 54426 (Marathon County)</p>
-			<p style="margin-bottom: 18px;">
-			  Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Send us a message below.
-			</p>
+    main.innerHTML = `
+      <div class="detail-box contact-box">
+        <h2>Contact Lemmer Ranch</h2>
+        <p class="meta">Edgar, WI 54426 (Marathon County)</p>
+        <p style="margin-bottom: 18px;">
+          Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Send us a message below.
+        </p>
 
-			<form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
-			  <!-- FormSubmit settings -->
-			  <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
-			  <input type="hidden" name="_template" value="table" />
-			  <input type="hidden" name="_captcha" value="false" />
-			  <input type="text" name="_honey" style="display:none" />
+        <form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
+          <!-- FormSubmit settings -->
+          <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/" />
+          <input type="text" name="_honey" style="display:none" />
 
-			  <div class="form-grid">
-				<label>
-				  Your Name *
-				  <input type="text" name="name" required placeholder="John Doe" />
-				</label>
-				<label>
-				  Email Address *
-				  <input type="email" name="email" required placeholder="you@example.com" />
-				</label>
-			  </div>
+          <div class="form-grid">
+            <label>
+              Your Name *
+              <input type="text" name="name" required placeholder="John Doe" />
+            </label>
+            <label>
+              Email Address *
+              <input type="email" name="email" required placeholder="you@example.com" />
+            </label>
+          </div>
 
-			  <label style="display:block; margin-top:12px;">
-				Phone (optional)
-				<input type="tel" name="phone" placeholder="(715) 555-0123" />
-			  </label>
+          <label style="display:block; margin-top:12px;">
+            Phone (optional)
+            <input type="tel" name="phone" placeholder="(715) 555-0123" />
+          </label>
 
-			  <label style="display:block; margin-top:12px;">
-				Message *
-				<textarea name="message" rows="5" required placeholder="Tell us what you're looking for..."></textarea>
-			  </label>
+          <label style="display:block; margin-top:12px;">
+            Message *
+            <textarea name="message" rows="5" required placeholder="Tell us what you're looking for..."></textarea>
+          </label>
 
-			  <button type="submit" class="btn-primary" style="margin-top:16px;">Send Message</button>
-			</form>
+          <button type="submit" class="btn-primary" style="margin-top:16px;">Send Message</button>
+        </form>
 
-			<p class="muted" style="margin-top: 18px; margin-bottom: 0;">
-			  Or email us directly at <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>
-			</p>
-		  </div>
-		`;
-		const form = document.querySelector(".contact-form");
-		if (form) {
-		  form.addEventListener("submit", async (e) => {
-			e.preventDefault();
-			const btn = form.querySelector("button[type='submit']");
-			const originalText = btn.textContent;
-			btn.disabled = true;
-			btn.textContent = "Sending...";
-
-			let status = form.querySelector(".form-status");
-			if (!status) {
-			  status = document.createElement("p");
-			  status.className = "form-status";
-			  status.style.marginTop = "12px";
-			  form.appendChild(status);
-			}
-
-			try {
-			  const res = await fetch("https://formsubmit.co/ajax/lemmerranch@gmail.com", {
-				method: "POST",
-				headers: { Accept: "application/json" },
-				body: new FormData(form)
-			  });
-			  const data = await res.json();
-			  if (res.ok) {
-				status.textContent = "Thanks! Your message has been sent to Lemmer Ranch.";
-				status.style.color = "#2e6b3e";
-				form.reset();
-			  } else {
-				status.textContent = data.message || "Something went wrong. Please email lemmerranch@gmail.com directly.";
-				status.style.color = "#8b1e24";
-			  }
-			} catch (err) {
-			  status.textContent = "Could not send right now. Please email lemmerranch@gmail.com directly.";
-			  status.style.color = "#8b1e24";
-			} finally {
-			  btn.disabled = false;
-			  btn.textContent = originalText;
-			}
-		  });
-		}
-	  }
+        <p class="muted" style="margin-top: 18px; margin-bottom: 0;">
+          Or email us directly at <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>
+        </p>
+      </div>
+    `;
+  }
 	else if (page === "Gallery") {
     const photos = ranchData.cattle.filter((c) => c.photo);
     main.innerHTML = `
