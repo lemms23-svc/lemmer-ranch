@@ -3,8 +3,8 @@
   --surface: #ffffff;
   --ink: #2b211a;
   --muted: #6b5b4e;
-  --brand: #5e0c12;
-  --brand-dark: #3b060a;
+  --brand: #2d6a4f;
+  --brand-dark: #143524;
   --tan: #b5a389;
   --accent: #e8dcc8;
   --border: #dfd4c5;
@@ -26,10 +26,10 @@ body {
   min-height: 100vh;
 }
 
-/* Maroon Header */
+/* Forest Green Header */
 .site-header {
-  background: linear-gradient(90deg, #3b060a 0%, #5e0c12 50%, #3b060a 100%);
-  border-bottom: 3px solid #220305;
+  background: linear-gradient(90deg, #143524 0%, #1f4d36 50%, #143524 100%);
+  border-bottom: 3px solid #0d2418;
   color: #f5efe6;
 }
 
@@ -120,7 +120,7 @@ body {
   padding: 0;
 }
 
-/* Dreamwood-style Hero Banner */
+/* Hero Banner */
 .hero-banner {
   position: relative;
   width: 100%;
@@ -413,7 +413,7 @@ body {
   text-decoration: underline;
 }
 
-/* Two-part Dreamwood-style Footer */
+/* Two-part Footer */
 .site-footer {
   margin-top: auto;
   width: 100%;
@@ -453,13 +453,13 @@ body {
   cursor: pointer;
 }
 
-/* Tints the white transparent LR brand mark to deep maroon on the tan footer */
+/* Tints the white transparent LR brand mark to forest green on the tan footer */
 .footer-logo {
   height: 82px;
   width: auto;
   object-fit: contain;
   display: inline-block;
-  filter: brightness(0) saturate(100%) invert(8%) sepia(60%) saturate(4200%) hue-rotate(344deg) brightness(62%) contrast(102%);
+  filter: brightness(0) saturate(100%) invert(24%) sepia(24%) saturate(1350%) hue-rotate(102deg) brightness(92%) contrast(95%);
 }
 
 .footer-socials {
@@ -481,8 +481,9 @@ body {
   opacity: 0.7;
 }
 
+.footer-bottom,
 .footer-maroon {
-  background: #5e0c12;
+  background: #1f4d36;
   color: #ffffff;
   padding: 20px;
   font-size: 0.85rem;
@@ -611,12 +612,12 @@ textarea {
     top: 100%;
     left: 0;
     right: 0;
-    background: #3b060a;
+    background: #143524;
     flex-direction: column;
     align-items: center;
     padding: 12px 0;
     z-index: 50;
-    border-top: 1px solid #5e0c12;
+    border-top: 1px solid #1f4d36;
   }
 
   .main-nav.open {
