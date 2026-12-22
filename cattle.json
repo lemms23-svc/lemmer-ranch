@@ -1,0 +1,97 @@
+{
+  "ranchInfo": {
+    "name": "Lemmer Ranch",
+    "llc": "STL Properties LLC",
+    "location": "Edgar, WI (Marathon County)",
+    "email": "lemmerranch@gmail.com",
+    "tagline": "Registered Texas Longhorn Cattle • Central Wisconsin"
+  },
+  "cattle": [
+    {
+      "id": "lr-cow-01",
+      "name": "Foundation Cow #1 (Summer 2027)",
+      "category": "Cows",
+      "sex": "Female",
+      "regNumber": "TLBAA #PENDING-2027",
+      "dob": "2023-04-15",
+      "status": "Arriving Summer 2027",
+      "forSale": false,
+      "price": "",
+      "hornTipToTip": "TBD",
+      "photo": "https://placehold.co/800x600/3b2f2f/f5efe6?text=Foundation+Cow+%231",
+      "gallery": [
+        "https://placehold.co/800x600/3b2f2f/f5efe6?text=Foundation+Cow+%231"
+      ],
+      "description": "Placeholder for our first foundation Texas Longhorn cow arriving in Edgar, WI in Summer 2027. Targeting proven genetics for horn growth, twist, and maternal longevity.",
+      "sireId": "ref-drag-iron",
+      "damId": "ref-dam-01",
+      "pedigree": {
+        "sire": {
+          "name": "Drag Iron (Ref)",
+          "reg": "TLBAA #242126",
+          "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=Sire"
+        },
+        "dam": {
+          "name": "Foundation Dam #1 (Ref)",
+          "reg": "TLBAA #REF-001",
+          "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=Dam"
+        },
+        "ss": { "name": "WS Jamakizm", "reg": "TLBAA #223540", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=SS" },
+        "sd": { "name": "Shinning Iron", "reg": "TLBAA #REF", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=SD" },
+        "ds": { "name": "WT Kid Rock (Line)", "reg": "TLBAA #REF", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=DS" },
+        "dd": { "name": "Maternal Line A", "reg": "TLBAA #REF", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=DD" },
+        "sss": { "name": "Shadowizm" },
+        "ssd": { "name": "Jamoca" },
+        "sds": { "name": "Top Caliber" },
+        "sdd": { "name": "Ref Cow" },
+        "dss": { "name": "M.C. Mr. Big Stuff" },
+        "dsd": { "name": "Ref Cow" },
+        "dds": { "name": "Ref Bull" },
+        "ddd": { "name": "Ref Cow" }
+      }
+    },
+    {
+      "id": "lr-cow-02",
+      "name": "Foundation Cow #2 (Summer 2027)",
+      "category": "Cows",
+      "sex": "Female",
+      "regNumber": "TLBAA #PENDING-2027B",
+      "dob": "2024-03-22",
+      "status": "Arriving Summer 2027",
+      "forSale": false,
+      "price": "",
+      "hornTipToTip": "TBD",
+      "photo": "https://placehold.co/800x600/2f3b32/f5efe6?text=Foundation+Cow+%232",
+      "gallery": [
+        "https://placehold.co/800x600/2f3b32/f5efe6?text=Foundation+Cow+%232"
+      ],
+      "description": "Placeholder for our second foundation Texas Longhorn cow arriving Summer 2027. Selected for color, gentle disposition, and strong rotational grazing efficiency.",
+      "sireId": "ref-kid-rock",
+      "damId": "ref-dam-02",
+      "pedigree": {
+        "sire": {
+          "name": "WT Kid Rock (Ref)",
+          "reg": "TLBAA #REF-KR",
+          "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=Sire"
+        },
+        "dam": {
+          "name": "Foundation Dam #2 (Ref)",
+          "reg": "TLBAA #REF-002",
+          "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=Dam"
+        },
+        "ss": { "name": "M.C. Mr. Big Stuff", "reg": "TLBAA #REF-BS", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=SS" },
+        "sd": { "name": "Ref Dam B", "reg": "TLBAA #REF", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=SD" },
+        "ds": { "name": "WS Jamakizm", "reg": "TLBAA #223540", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=DS" },
+        "dd": { "name": "Ref Dam C", "reg": "TLBAA #REF", "photo": "https://placehold.co/150x110/5c4a3e/f5efe6?text=DD" },
+        "sss": { "name": "Ref Sire" },
+        "ssd": { "name": "Ref Dam" },
+        "sds": { "name": "Ref Sire" },
+        "sdd": { "name": "Ref Dam" },
+        "dss": { "name": "Shadowizm" },
+        "dsd": { "name": "Jamoca" },
+        "dds": { "name": "Ref Sire" },
+        "ddd": { "name": "Ref Dam" }
+      }
+    }
+  ]
+}

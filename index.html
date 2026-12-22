@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lemmer Ranch | Registered Texas Longhorns • Edgar, WI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" onclick="navigate('Home')">
+        <h1>LEMMER RANCH</h1>
+        <p class="subtitle">Registered Texas Longhorn Cattle • Edgar, Wisconsin</p>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <button data-page="Home" class="nav-btn active">Home</button>
+        <button data-page="Bulls" class="nav-btn">Bulls</button>
+        <button data-page="Herd Sire Prospects" class="nav-btn">Herd Sire Prospects</button>
+        <button data-page="Cows" class="nav-btn">Cows</button>
+        <button data-page="Heifers" class="nav-btn">Heifers</button>
+        <button data-page="Calves" class="nav-btn">Calves</button>
+        <button data-page="Sale Pen" class="nav-btn">Sale Pen</button>
+        <button data-page="Semen" class="nav-btn">Semen</button>
+        <button data-page="Gallery" class="nav-btn">Gallery</button>
+        <button data-page="Contact Us" class="nav-btn">Contact Us</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <!-- Dynamic content injected by app.js -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Lemmer Ranch</strong> • STL Properties LLC • Edgar, WI</p>
+      <p class="footer-links">
+        <span>&copy; 2026 Lemmer Ranch</span>
+        <span class="sep">|</span>
+        <a href="mailto:lemms23@gmail.com">lemms23@gmail.com</a>
+        <span class="sep">|</span>
+        <button id="loginToggleBtn" class="subtle-login-btn">Login</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Hidden Admin / Cattle JSON Generator Modal -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Ranch Admin — Add Animal to cattle.json</h2>
+        <button id="closeAdminBtn" class="close-btn">&times;</button>
+      </div>
+      <p class="muted">
+        Because this is a $0/month static site, general visitors cannot edit your herd.
+        Use this form to generate a formatted JSON entry to paste into your <code>cattle.json</code> file on GitHub.
+      </p>
+      <form id="adminForm">
+        <div class="form-grid">
+          <label>Name <input type="text" id="aName" required placeholder="e.g., LR Jamakizm Queen" /></label>
+          <label>Category
+            <select id="aCategory">
+              <option>Cows</option>
+              <option>Bulls</option>
+              <option>Herd Sire Prospects</option>
+              <option>Heifers</option>
+              <option>Calves</option>
+              <option>Semen</option>
+            </select>
+          </label>
+          <label>Reg Number <input type="text" id="aReg" placeholder="TLBAA #..." /></label>
+          <label>DOB <input type="date" id="aDob" /></label>
+          <label>Sire ID (for progeny link) <input type="text" id="aSireId" placeholder="e.g., lr-bull-01" /></label>
+          <label>Dam ID (for progeny link) <input type="text" id="aDamId" placeholder="e.g., lr-cow-01" /></label>
+          <label>Photo URL <input type="url" id="aPhoto" placeholder="https://..." /></label>
+          <label>For Sale?
+            <select id="aForSale">
+              <option value="false">No</option>
+              <option value="true">Yes (Shows in Sale Pen)</option>
+            </select>
+          </label>
+        </div>
+        <label style="display:block; margin-top:10px;">
+          Description <textarea id="aDesc" rows="2"></textarea>
+        </label>
+        <button type="submit" class="btn-primary" style="margin-top:12px;">Generate JSON Snippet</button>
+      </form>
+      <pre id="jsonOutput" class="json-out hidden"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
