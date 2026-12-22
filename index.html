@@ -18,13 +18,13 @@
 
       <nav class="main-nav" id="mainNav">
         <button data-page="Home" class="nav-btn active">Home</button>
-        <button data-page="Bulls" class="nav-btn">Bulls</button>
+        <!-- <button data-page="Bulls" class="nav-btn">Bulls</button> -->
         <button data-page="Herd Sire Prospects" class="nav-btn">Herd Sire Prospects</button>
         <button data-page="Cows" class="nav-btn">Cows</button>
         <button data-page="Heifers" class="nav-btn">Heifers</button>
         <button data-page="Calves" class="nav-btn">Calves</button>
         <button data-page="Sale Pen" class="nav-btn">Sale Pen</button>
-        <button data-page="Semen" class="nav-btn">Semen</button>
+        <!-- <button data-page="Semen" class="nav-btn">Semen</button> -->
         <button data-page="Gallery" class="nav-btn">Gallery</button>
         <button data-page="Contact Us" class="nav-btn">Contact Us</button>
       </nav>
@@ -35,16 +35,45 @@
     <!-- Dynamic content injected by app.js -->
   </main>
 
+  <!-- Two-part Dreamwood-style Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p><strong>Lemmer Ranch</strong> • STL Properties LLC • Edgar, WI</p>
+    <div class="footer-tan">
+      <div class="footer-contact-info">
+        <p class="footer-ranch-name">LEMMER RANCH</p>
+        <p>EDGAR, WI 54426</p>
+        <p><a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a></p>
+      </div>
+
+      <div class="footer-brand-wrap" onclick="navigate('Home')">
+        <img src="images/Lemmer%20Ranch%20Web%20Logo.png" alt="Lemmer Ranch Brand" class="footer-logo" />
+      </div>
+
+      <div class="footer-socials">
+        <a href="mailto:lemmerranch@gmail.com" aria-label="Email Lemmer Ranch" title="Email Us">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+            <path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.2.5L12 11.4 19.8 5.5H4.2zm15.8 2.1l-7.4 5.6a1 1 0 0 1-1.2 0L4 7.6V19h16V7.6z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook (Coming Soon)" title="Facebook (Coming Soon)">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3H10v8h3.5z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram (Coming Soon)" title="Instagram (Coming Soon)">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-maroon">
       <p class="footer-links">
-        <span>&copy; 2026 Lemmer Ranch</span>
-        <span class="sep">|</span>
-        <a href="mailto:lemms23@gmail.com">lemms23@gmail.com</a>
+        <a href="mailto:lemmerranch@gmail.com">Contact</a>
         <span class="sep">|</span>
         <button id="loginToggleBtn" class="subtle-login-btn">Login</button>
       </p>
+      <p class="footer-copy">&copy; 2026 Lemmer Ranch</p>
     </div>
   </footer>
 
@@ -56,8 +85,7 @@
         <button id="closeAdminBtn" class="close-btn">&times;</button>
       </div>
       <p class="muted">
-        Because this is a $0/month static site, general visitors cannot edit your herd.
-        Use this form to generate a formatted JSON entry to paste into your <code>cattle.json</code> file on GitHub.
+        Use this form to generate a formatted JSON entry for <code>cattle.json</code>, or manage your herd in <code>Lemmer_Ranch_Herd_Master.xlsx</code> and run <code>build.bat</code>.
       </p>
       <form id="adminForm">
         <div class="form-grid">
@@ -65,10 +93,10 @@
           <label>Category
             <select id="aCategory">
               <option>Cows</option>
-              <option>Bulls</option>
               <option>Herd Sire Prospects</option>
               <option>Heifers</option>
               <option>Calves</option>
+              <option>Bulls</option>
               <option>Semen</option>
             </select>
           </label>
