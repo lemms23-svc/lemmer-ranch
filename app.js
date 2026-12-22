@@ -95,11 +95,10 @@ function navigate(page) {
         </p>
 
         <form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
-          <!-- FormSubmit settings -->
           <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/" />
+          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/?sent=true" />
           <input type="text" name="_honey" style="display:none" />
 
           <div class="form-grid">
@@ -131,8 +130,7 @@ function navigate(page) {
         </p>
       </div>
     `;
-  }
-	else if (page === "Gallery") {
+  } else if (page === "Gallery") {
     const photos = ranchData.cattle.filter((c) => c.photo);
     main.innerHTML = `
       <h2 style="margin-bottom:16px; color:var(--brand-dark);">Ranch Gallery</h2>
