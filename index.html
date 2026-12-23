@@ -11,29 +11,29 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand" onclick="navigate('Home')">
-        <img src="images/Lemmer%20Ranch%20Web%20Logo.png" alt="Lemmer Ranch Brand" class="site-logo" />
+      <a class="brand" href="#home" aria-label="Lemmer Ranch home">
+        <img src="images/Lemmer%20Ranch%20Web%20Logo.png" alt="" class="site-logo" />
         <span class="brand-name">LEMMER RANCH</span>
-      </div>
+      </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false">&#9776;</button>
 
       <nav class="main-nav" id="mainNav">
-        <button data-page="Home" class="nav-btn active">Home</button>
-        <!-- <button data-page="Bulls" class="nav-btn">Bulls</button> -->
-        <button data-page="Herd Sire Prospects" class="nav-btn">Herd Sire Prospects</button>
-        <button data-page="Cows" class="nav-btn">Cows</button>
-        <button data-page="Heifers" class="nav-btn">Heifers</button>
-        <button data-page="Calves" class="nav-btn">Calves</button>
-        <button data-page="Sale Pen" class="nav-btn">Sale Pen</button>
-        <!-- <button data-page="Semen" class="nav-btn">Semen</button> -->
-        <button data-page="Gallery" class="nav-btn">Gallery</button>
-        <button data-page="Contact Us" class="nav-btn">Contact Us</button>
+        <a href="#home" data-page="Home" class="nav-btn active" aria-current="page">Home</a>
+        <!-- <a href="#bulls" data-page="Bulls" class="nav-btn">Bulls</a> -->
+        <a href="#herd-sire-prospects" data-page="Herd Sire Prospects" class="nav-btn">Herd Sire Prospects</a>
+        <a href="#cows" data-page="Cows" class="nav-btn">Cows</a>
+        <a href="#heifers" data-page="Heifers" class="nav-btn">Heifers</a>
+        <a href="#calves" data-page="Calves" class="nav-btn">Calves</a>
+        <a href="#sale-pen" data-page="Sale Pen" class="nav-btn">Sale Pen</a>
+        <!-- <a href="#semen" data-page="Semen" class="nav-btn">Semen</a> -->
+        <a href="#gallery" data-page="Gallery" class="nav-btn">Gallery</a>
+        <a href="#contact-us" data-page="Contact Us" class="nav-btn">Contact Us</a>
       </nav>
     </div>
   </header>
 
-  <main id="app" class="container">
+  <main id="app" class="container" tabindex="-1">
     <!-- Dynamic content injected by app.js -->
   </main>
 
@@ -46,9 +46,9 @@
         <p><a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a></p>
       </div>
 
-      <div class="footer-brand-wrap" onclick="navigate('Home')">
-        <img src="images/Lemmer%20Ranch%20Web%20Logo.png" alt="Lemmer Ranch Brand" class="footer-logo" />
-      </div>
+      <a class="footer-brand-wrap" href="#home" aria-label="Lemmer Ranch home">
+        <img src="images/Lemmer%20Ranch%20Web%20Logo.png" alt="" class="footer-logo" />
+      </a>
 
       <div class="footer-socials">
         <a href="mailto:lemmerranch@gmail.com" aria-label="Email Lemmer Ranch" title="Email Us">
@@ -73,21 +73,21 @@
       <p class="footer-links">
         <a href="mailto:lemmerranch@gmail.com">Contact</a>
         <span class="sep">|</span>
-        <button id="loginToggleBtn" class="subtle-login-btn">Login</button>
+        <button id="loginToggleBtn" class="subtle-login-btn">Cattle Data Helper</button>
       </p>
       <p class="footer-copy">&copy; 2026 Lemmer Ranch</p>
     </div>
   </footer>
 
-  <!-- Hidden Admin / Cattle JSON Generator Modal -->
-  <div id="adminModal" class="modal hidden">
+  <!-- Public helper for formatting a cattle.json entry; it does not save changes. -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" aria-hidden="true">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Ranch Admin — Add Animal to cattle.json</h2>
-        <button id="closeAdminBtn" class="close-btn">&times;</button>
+        <h2 id="adminModalTitle">Cattle Data Helper — JSON Snippet</h2>
+        <button id="closeAdminBtn" class="close-btn" aria-label="Close cattle data helper">&times;</button>
       </div>
       <p class="muted">
-        Use this form to generate a formatted JSON entry for <code>cattle.json</code>, or manage your herd in <code>Lemmer_Ranch_Herd_Master.xlsx</code> and run <code>build.bat</code>.
+        This public tool only formats a JSON snippet; it does not save changes to the website. To publish an animal, add the snippet to <code>cattle.json</code> in the repository and publish the update.
       </p>
       <form id="adminForm">
         <div class="form-grid">

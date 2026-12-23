@@ -14,14 +14,15 @@ Official website for **Lemmer Ranch** (Edgar, WI) — featuring our foundation T
 ## Key Files
 - `index.html` — Page shell, navigation structure, and favicon links (`images/Lemmer%20Ranch%20Favicon.png`).
 - `styles.css` — Forest-green theme, hero banner overlay, card grid, pedigree table, and responsive layout.
-- `app.js` — Client-side page routing, `heroSlides` banner images, contact form, and cattle rendering.
+- `app.js` — Hash-based page routing, `heroSlides` banner images, contact form, and safely rendered cattle data.
 - `cattle.json` — Herd data and pedigrees displayed across the site.
 - `images/` — Logos, favicon, hero pasture photos, and cattle photography.
 
 ## Common Updates
 - **Swap Hero Banner Photo:** Place the new photo in `images/` (no spaces in filename recommended) and update the `heroSlides` array near the top of `app.js`.
-- **Update Cattle Listings:** Edit `cattle.json` (or regenerate via the Admin modal / local build script) and push to GitHub.
+- **Update Cattle Listings:** Edit `cattle.json` and push to GitHub. The public Cattle Data Helper can format a JSON snippet, but does not save or publish it.
 - **Contact Form:** Currently uses FormSubmit (`lemmerranch@gmail.com`). Can be swapped to Formspree if needed.
+- **Contact Confirmation:** FormSubmit redirects to the Contact Us page with a one-time success message after submission.
 - **Email Forwarding:** `lemmerranch@gmail.com` forwards incoming mail to `lemms23@gmail.com`.
 
 ## Notes

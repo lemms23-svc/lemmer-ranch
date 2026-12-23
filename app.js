@@ -1,5 +1,6 @@
 let ranchData = { ancestors: {}, cattle: [] };
 let currentPage = "Home";
+let contactFormSubmitted = false;
 
 const heroSlides = [
   "images/pasture-hero-1.jpg",
@@ -10,41 +11,100 @@ const heroSlides = [
 let currentSlide = 0;
 
 async function init() {
+  contactFormSubmitted = new URLSearchParams(window.location.search).get("sent") === "true";
+  if (contactFormSubmitted) {
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+  }
+
   try {
     const res = await fetch("cattle.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     ranchData = await res.json();
   } catch (err) {
     console.error("Failed to load cattle.json:", err);
   }
   bindEvents();
-  navigate("Home");
+  window.addEventListener("hashchange", renderRoute);
+  if (window.location.hash) {
+    renderRoute();
+  } else {
+    navigate("Home");
+  }
 }
 
 function bindEvents() {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      navigate(btn.dataset.page);
       document.getElementById("mainNav").classList.remove("open");
+      const menuToggle = document.getElementById("menuToggle");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
     });
   });
 
   const menuToggle = document.getElementById("menuToggle");
   if (menuToggle) {
     menuToggle.addEventListener("click", () => {
-      document.getElementById("mainNav").classList.toggle("open");
+      const isOpen = document.getElementById("mainNav").classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     });
   }
+
+  document.getElementById("app").addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    const animalLink = target.closest("[data-animal-id]");
+    if (animalLink) {
+      viewAnimal(animalLink.dataset.animalId);
+      return;
+    }
+
+    const heroDot = target.closest("[data-hero-slide]");
+    if (heroDot) setHeroSlide(Number(heroDot.dataset.heroSlide));
+  });
 
   const loginBtn = document.getElementById("loginToggleBtn");
   const modal = document.getElementById("adminModal");
   const closeBtn = document.getElementById("closeAdminBtn");
   const form = document.getElementById("adminForm");
+  let previousFocus = null;
 
   if (loginBtn && modal) {
-    loginBtn.addEventListener("click", () => modal.classList.remove("hidden"));
+    loginBtn.addEventListener("click", () => {
+      previousFocus = document.activeElement;
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      closeBtn.focus();
+    });
   }
   if (closeBtn && modal) {
-    closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    closeBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+      previousFocus?.focus();
+    });
+    modal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeBtn.click();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = [...modal.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      )].filter((element) => element.offsetParent !== null);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
   if (form) {
     form.addEventListener("submit", (e) => {
@@ -72,14 +132,43 @@ function bindEvents() {
 }
 
 function navigate(page) {
+  const hash = `#${page.toLowerCase().replace(/\s+/g, "-")}`;
+  if (window.location.hash !== hash) {
+    window.location.hash = hash;
+    return;
+  }
+  renderPage(page);
+}
+
+function renderRoute() {
+  const route = window.location.hash.slice(1);
+  if (route.startsWith("animal/")) {
+    renderAnimal(decodeURIComponent(route.slice("animal/".length)));
+    return;
+  }
+
+  const page = [...document.querySelectorAll(".nav-btn")]
+    .map((btn) => btn.dataset.page)
+    .find((label) => label.toLowerCase().replace(/\s+/g, "-") === route);
+  renderPage(page || "Home");
+}
+
+function renderPage(page) {
   currentPage = page;
   document.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.page === page);
+    const isCurrentPage = btn.dataset.page === page;
+    btn.classList.toggle("active", isCurrentPage);
+    if (isCurrentPage) {
+      btn.setAttribute("aria-current", "page");
+    } else {
+      btn.removeAttribute("aria-current");
+    }
   });
 
   const main = document.getElementById("app");
   if (page === "Home") {
     renderHome();
+    main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
@@ -87,19 +176,24 @@ function navigate(page) {
   main.classList.remove("full-bleed");
 
 	if (page === "Contact Us") {
+    const successMessage = contactFormSubmitted
+      ? `<p class="form-success" role="status">Thanks for reaching out. Your message was sent successfully.</p>`
+      : "";
+    contactFormSubmitted = false;
     main.innerHTML = `
       <div class="detail-box contact-box">
-        <h2>Contact Lemmer Ranch</h2>
+        <h1>Contact Lemmer Ranch</h1>
         <p class="meta">Edgar, WI 54426 (Marathon County)</p>
         <p style="margin-bottom: 18px;">
           Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Send us a message below.
         </p>
+        ${successMessage}
 
         <form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/?sent=true" />
+          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/?sent=true#contact-us" />
           <input type="text" name="_honey" style="display:none" />
 
           <div class="form-grid">
@@ -134,7 +228,7 @@ function navigate(page) {
   } else if (page === "Gallery") {
     const photos = ranchData.cattle.filter((c) => c.photo);
     main.innerHTML = `
-      <h2 style="margin-bottom:16px; color:var(--brand-dark);">Ranch Gallery</h2>
+      <h1 style="margin-bottom:16px; color:var(--brand-dark);">Ranch Gallery</h1>
       ${
         photos.length === 0
           ? `<p class="muted">No gallery photos added yet.</p>`
@@ -144,7 +238,7 @@ function navigate(page) {
   } else if (page === "Sale Pen") {
     const forSale = ranchData.cattle.filter((c) => c.forSale);
     main.innerHTML = `
-      <h2 style="margin-bottom:16px; color:var(--brand-dark);">Sale Pen</h2>
+      <h1 style="margin-bottom:16px; color:var(--brand-dark);">Sale Pen</h1>
       ${
         forSale.length === 0
           ? `<div class="detail-box"><p class="muted">No cattle currently listed for sale. Check back after our foundation herd arrives in Summer 2027, or email <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>.</p></div>`
@@ -154,7 +248,7 @@ function navigate(page) {
   } else {
     const list = ranchData.cattle.filter((c) => c.category === page);
     main.innerHTML = `
-      <h2 style="margin-bottom:16px; color:var(--brand-dark);">${page}</h2>
+      <h1 style="margin-bottom:16px; color:var(--brand-dark);">${escapeHtml(page)}</h1>
       ${
         list.length === 0
           ? `<div class="detail-box"><p class="muted">No ${page.toLowerCase()} listed yet.</p></div>`
@@ -163,6 +257,7 @@ function navigate(page) {
     `;
   }
 
+  main.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -171,19 +266,19 @@ function renderHome() {
   main.classList.add("full-bleed");
 
   const featured = ranchData.cattle.filter((c) => c.category === "Cows").slice(0, 2);
-  const spotlightPhoto =
-    featured[0]?.photo || "https://placehold.co/600x600/3b2f2f/f5efe6?text=Lemmer+Ranch";
+  const spotlightPhoto = safeImageUrl(featured[0]?.photo) ||
+    "https://placehold.co/600x600/3b2f2f/f5efe6?text=Lemmer+Ranch";
 
   main.innerHTML = `
     <section class="hero-banner" id="heroBanner" style="background-image: url('${heroSlides[currentSlide]}');">
       <div class="hero-overlay">
         <p class="hero-kicker">WELCOME TO</p>
-        <h2 class="hero-title">LEMMER<br />RANCH</h2>
+        <h1 class="hero-title">LEMMER<br />RANCH</h1>
         <div class="hero-dots" id="heroDots">
           ${heroSlides
             .map(
               (_, i) =>
-                `<button class="hero-dot ${i === currentSlide ? "active" : ""}" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+                `<button class="hero-dot ${i === currentSlide ? "active" : ""}" data-hero-slide="${i}" aria-label="Show slide ${i + 1}"></button>`
             )
             .join("")}
         </div>
@@ -196,7 +291,7 @@ function renderHome() {
       </div>
       <h3>Featured Foundation Herd</h3>
       <p>Edgar, Wisconsin (Marathon County) • Arriving Summer 2027</p>
-      <button class="btn-primary" onclick="navigate('Cows')">View Foundation Cows</button>
+      <a class="btn-primary" href="#cows">View Foundation Cows</a>
     </section>
 
     <section class="ranch-bio-band">
@@ -205,13 +300,14 @@ function renderHome() {
         <p>
           Located in Edgar, Wisconsin, Lemmer Ranch is dedicated to building a foundation herd of registered Texas Longhorn cattle with an emphasis on proven genetics, horn growth, color, and rotational grazing efficiency.
         </p>
-        <button class="btn-primary" onclick="navigate('Contact Us')">Contact</button>
+        <a class="btn-primary" href="#contact-us">Contact</a>
       </div>
     </section>
   `;
 }
 
 function setHeroSlide(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) return;
   currentSlide = index;
   const banner = document.getElementById("heroBanner");
   if (banner) banner.style.backgroundImage = `url('${heroSlides[currentSlide]}')`;
@@ -220,16 +316,42 @@ function setHeroSlide(index) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function safeImageUrl(value) {
+  const url = String(value ?? "").trim();
+  if (!url) return "";
+
+  try {
+    const parsedUrl = new URL(url, window.location.href);
+    if (["http:", "https:"].includes(parsedUrl.protocol)) return url;
+    console.warn("Ignoring cattle photo URL with an unsupported protocol:", url);
+    return "";
+  } catch (error) {
+    console.warn("Ignoring invalid cattle photo URL:", error);
+    return "";
+  }
+}
+
 function renderCard(animal) {
+  const photo = escapeHtml(safeImageUrl(animal.photo));
   return `
     <div class="card">
-      <img src="${animal.photo}" alt="${animal.name}" onclick="viewAnimal('${animal.id}')" />
+      <img src="${photo}" alt="${escapeHtml(animal.name)}" loading="lazy" decoding="async" />
       <div class="card-body">
-        <span class="badge">${animal.category}${animal.status ? " • " + animal.status : ""}</span>
-        <h3>${animal.name}</h3>
-        <p class="meta">${animal.regNumber || ""}${animal.dob ? " • DOB: " + animal.dob : ""}</p>
-        <p style="font-size:0.9rem; margin-bottom:12px;">${animal.description || ""}</p>
-        <button class="btn-secondary" style="margin-top:auto;" onclick="viewAnimal('${animal.id}')">View Pedigree &amp; Details</button>
+        <span class="badge">${escapeHtml(animal.category)}${animal.status ? " • " + escapeHtml(animal.status) : ""}</span>
+        <h3>${escapeHtml(animal.name)}</h3>
+        <p class="meta">${escapeHtml(animal.regNumber)}${animal.dob ? " • DOB: " + escapeHtml(animal.dob) : ""}</p>
+        <p style="font-size:0.9rem; margin-bottom:12px;">${escapeHtml(animal.description)}</p>
+        <button class="btn-secondary" style="margin-top:auto;" data-animal-id="${escapeHtml(animal.id)}">View Pedigree &amp; Details</button>
       </div>
     </div>
   `;
@@ -257,33 +379,42 @@ function renderPedCell(refObj, fallbackLabel) {
   const data = resolveAncestor(refObj);
   const name = data?.name || fallbackLabel || "Unknown";
   const reg = data?.reg || "";
-  const photo = data?.photo || "";
+  const photo = safeImageUrl(data?.photo);
   const isClickable = Boolean(data?.id);
 
   const imgHtml = photo
-    ? `<img src="${photo}" alt="${name}" />`
+    ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" />`
     : "";
 
   if (isClickable) {
     return `
-      <div class="ped-link" onclick="viewAnimal('${data.id}')" title="View ${name}">
+      <button type="button" class="ped-link" data-animal-id="${escapeHtml(data.id)}" title="View ${escapeHtml(name)}">
         ${imgHtml}
-        <div class="ped-name">${name} &rarr;</div>
-        <div class="ped-reg">${reg}</div>
-      </div>
+        <span class="ped-name">${escapeHtml(name)} &rarr;</span>
+        <span class="ped-reg">${escapeHtml(reg)}</span>
+      </button>
     `;
   }
 
   return `
     <div>
       ${imgHtml}
-      <div class="ped-name">${name}</div>
-      <div class="ped-reg">${reg}</div>
+      <div class="ped-name">${escapeHtml(name)}</div>
+      <div class="ped-reg">${escapeHtml(reg)}</div>
     </div>
   `;
 }
 
 function viewAnimal(id) {
+  const hash = `#animal/${encodeURIComponent(id)}`;
+  if (window.location.hash !== hash) {
+    window.location.hash = hash;
+    return;
+  }
+  renderAnimal(id);
+}
+
+function renderAnimal(id) {
   const animal = findAnimalById(id);
   if (!animal) return;
 
@@ -294,16 +425,16 @@ function viewAnimal(id) {
   const progeny = ranchData.cattle.filter((c) => c.sireId === id || c.damId === id);
 
   main.innerHTML = `
-    <button class="btn-secondary" style="margin-bottom:16px;" onclick="navigate('${currentPage}')">&larr; Back to ${currentPage}</button>
+    <a class="btn-secondary" style="margin-bottom:16px;" href="#${currentPage.toLowerCase().replace(/\s+/g, "-")}">&larr; Back to ${escapeHtml(currentPage)}</a>
     <div class="detail-box">
       <div class="detail-top">
-        <img src="${animal.photo}" alt="${animal.name}" />
+        <img src="${escapeHtml(safeImageUrl(animal.photo))}" alt="${escapeHtml(animal.name)}" />
         <div>
-          <span class="badge">${animal.category} • ${animal.status || "Active"}</span>
-          <h2>${animal.name}</h2>
-          <p class="meta">${animal.regNumber} • DOB: ${animal.dob} • Horn TTT: ${animal.hornTipToTip || "TBD"}</p>
-          <p style="margin-bottom:14px;">${animal.description}</p>
-          ${animal.forSale ? `<p><strong>Price:</strong> ${animal.price || "Private Treaty"}</p>` : ""}
+          <span class="badge">${escapeHtml(animal.category)} • ${escapeHtml(animal.status || "Active")}</span>
+          <h1>${escapeHtml(animal.name)}</h1>
+          <p class="meta">${escapeHtml(animal.regNumber)} • DOB: ${escapeHtml(animal.dob)} • Horn TTT: ${escapeHtml(animal.hornTipToTip || "TBD")}</p>
+          <p style="margin-bottom:14px;">${escapeHtml(animal.description)}</p>
+          ${animal.forSale ? `<p><strong>Price:</strong> ${escapeHtml(animal.price || "Private Treaty")}</p>` : ""}
         </div>
       </div>
 
@@ -337,12 +468,13 @@ function viewAnimal(id) {
       <h3>Progeny (${progeny.length})</h3>
       ${
         progeny.length === 0
-          ? `<p class="muted" style="margin-top:6px;">No calves recorded yet for ${animal.name}.</p>`
+          ? `<p class="muted" style="margin-top:6px;">No calves recorded yet for ${escapeHtml(animal.name)}.</p>`
           : `<div class="grid" style="margin-top:10px;">${progeny.map(renderCard).join("")}</div>`
       }
     </div>
   `;
 
+  main.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
