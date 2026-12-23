@@ -129,6 +129,44 @@ function bindEvents() {
       out.classList.remove("hidden");
     });
   }
+
+  document.getElementById("app").addEventListener("submit", async (event) => {
+    if (!(event.target instanceof HTMLFormElement) || !event.target.matches(".contact-form")) return;
+    event.preventDefault();
+    const contactForm = event.target;
+    if (!contactForm.reportValidity()) return;
+
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const status = document.getElementById("contactFormStatus");
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    status.className = "form-success";
+    status.textContent = "Sending your message. Please wait...";
+    status.hidden = false;
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Form service returned HTTP ${response.status}`);
+      }
+
+      contactForm.reset();
+      status.textContent = "Thanks for reaching out. Your message was sent successfully.";
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Message";
+    } catch (error) {
+      console.error("Failed to send contact form:", error);
+      status.className = "form-error";
+      status.textContent = "We couldn't send your message. Please try again or email lemmerranch@gmail.com.";
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Message";
+    }
+  });
 }
 
 function navigate(page) {
@@ -189,11 +227,10 @@ function renderPage(page) {
         </p>
         ${successMessage}
 
-        <form class="contact-form" action="https://formsubmit.co/lemmerranch@gmail.com" method="POST">
+        <form class="contact-form" action="https://formsubmit.co/ajax/lemmerranch@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New Inquiry from Lemmer Ranch Website" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://lemms23-svc.github.io/lemmer-ranch/?sent=true#contact-us" />
           <input type="text" name="_honey" style="display:none" />
 
           <div class="form-grid">
@@ -219,6 +256,7 @@ function renderPage(page) {
 
           <button type="submit" class="btn-primary" style="margin-top:16px;">Send Message</button>
         </form>
+        <p id="contactFormStatus" class="form-success" role="status" aria-live="polite" hidden></p>
 
         <p class="muted" style="margin-top: 18px; margin-bottom: 0;">
           Or email us directly at <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>

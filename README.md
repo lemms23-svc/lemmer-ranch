@@ -21,8 +21,7 @@ Official website for **Lemmer Ranch** (Edgar, WI) — featuring our foundation T
 ## Common Updates
 - **Swap Hero Banner Photo:** Place the new photo in `images/` (no spaces in filename recommended) and update the `heroSlides` array near the top of `app.js`.
 - **Update Cattle Listings:** Edit `cattle.json` and push to GitHub. The public Cattle Data Helper can format a JSON snippet, but does not save or publish it.
-- **Contact Form:** Currently uses FormSubmit (`lemmerranch@gmail.com`). Can be swapped to Formspree if needed.
-- **Contact Confirmation:** FormSubmit redirects to the Contact Us page with a one-time success message after submission.
+- **Contact Form:** Uses FormSubmit's AJAX endpoint (`lemmerranch@gmail.com`) and displays sending, success, or retry status without a page redirect. FormSubmit controls actual email processing time.
 - **Email Forwarding:** `lemmerranch@gmail.com` forwards incoming mail to `lemms23@gmail.com`.
 
 ## Notes

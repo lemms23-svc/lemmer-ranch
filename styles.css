@@ -626,13 +626,28 @@ textarea {
 }
 
 .form-success {
-  margin-bottom: 18px;
+  margin: 12px 0 18px;
   padding: 12px 16px;
   border: 1px solid var(--brand);
   border-radius: 3px;
   background: #edf5ef;
   color: var(--brand-dark);
   font-family: Arial, sans-serif;
+}
+
+.form-error {
+  margin: 12px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #a33b31;
+  border-radius: 3px;
+  background: #fff1ef;
+  color: #70251e;
+  font-family: Arial, sans-serif;
+}
+
+.btn-primary:disabled {
+  opacity: 0.75;
+  cursor: wait;
 }
 
 /* Responsive */
