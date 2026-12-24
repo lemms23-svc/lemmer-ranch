@@ -12,11 +12,35 @@
       "category": "Reference",
       "photo": "cattle-images/Drag-Iron-Main.jpg"
     },
+    "top-contest": {
+      "name": "Top Contest",
+      "regNumber": "",
+      "category": "Reference",
+      "photo": "cattle-images/Top-Contest-Main.jpg"
+    },
     "ws-jamakizm": {
       "name": "WS Jamakizm",
       "regNumber": "TLBAA #223540",
       "category": "Reference",
       "photo": "cattle-images/WS-Jamakizm-Main.jpg"
+    },
+    "shining-victory": {
+      "name": "Shining Victory",
+      "regNumber": "",
+      "category": "Reference",
+      "photo": "cattle-images/Shining-Victory-Main.jpg"
+    },
+    "top-caliber": {
+      "name": "Top Caliber",
+      "regNumber": "",
+      "category": "Reference",
+      "photo": "cattle-images/Top-Caliber-Main.jpg"
+    },
+    "dance-contest": {
+      "name": "Dance Contest",
+      "regNumber": "",
+      "category": "Reference",
+      "photo": "cattle-images/Dance-Contest-Main.jpg"
     },
     "wt-kid-rock": {
       "name": "WT Kid Rock",
@@ -54,11 +78,20 @@
         "sire": {
           "ref": "drag-iron"
         },
+        "dam": {
+          "ref": "top-contest"
+        },
         "ss": {
           "ref": "ws-jamakizm"
         },
+        "sd": {
+          "ref": "shining-victory"
+        },
         "ds": {
-          "ref": "wt-kid-rock"
+          "ref": "top-caliber"
+        },
+        "dd": {
+          "ref": "dance-contest"
         },
         "dss": {
           "ref": "mc-mr-big-stuff"
@@ -76,9 +109,9 @@
       "price": "",
       "hornTipToTip": "TBD",
       "status": "Arriving Summer 2027",
-      "photo": "https://placehold.co/800x600/2f3b32/f5efe6?text=Foundation+Cow+%232",
+      "photo": "cattle-images/",
       "gallery": [
-        "https://placehold.co/800x600/2f3b32/f5efe6?text=Foundation+Cow+%232"
+        "cattle-images/"
       ],
       "sireId": "",
       "damId": "",
