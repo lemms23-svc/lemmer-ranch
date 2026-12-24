@@ -463,12 +463,19 @@ function renderAnimal(id) {
 
   const p = animal.pedigree || {};
   const progeny = ranchData.cattle.filter((c) => c.sireId === id || c.damId === id);
+  const photo = safeImageUrl(animal.photo);
 
   main.innerHTML = `
     <a class="btn-secondary" style="margin-bottom:16px;" href="#${currentPage.toLowerCase().replace(/\s+/g, "-")}">&larr; Back to ${escapeHtml(currentPage)}</a>
     <div class="detail-box">
       <div class="detail-top">
-        <img src="${escapeHtml(safeImageUrl(animal.photo))}" alt="${escapeHtml(animal.name)}" />
+        ${
+          photo
+            ? `<a class="detail-photo-link" href="${escapeHtml(photo)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo of ${escapeHtml(animal.name)}">
+                <img src="${escapeHtml(photo)}" alt="${escapeHtml(animal.name)}" />
+              </a>`
+            : ""
+        }
         <div>
           <span class="badge">${escapeHtml(animal.category)} • ${escapeHtml(animal.status || "Active")}</span>
           <h1>${escapeHtml(animal.name)}</h1>
