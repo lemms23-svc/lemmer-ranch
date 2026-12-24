@@ -4,53 +4,53 @@
     "llc": "STL Properties LLC",
     "location": "Edgar, WI (Marathon County)",
     "email": "lemms23@gmail.com",
-    "tagline": "Registered Texas Longhorn Cattle \u2022 Central Wisconsin"
+    "tagline": "Registered Texas Longhorn Cattle • Central Wisconsin"
   },
   "ancestors": {
     "drag-iron": {
       "name": "Drag Iron",
       "regNumber": "TLBAA #242126",
       "category": "Reference",
-      "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=Drag+Iron"
+      "photo": "cattle-images/Drag-Iron-Main.jpg"
     },
     "ws-jamakizm": {
       "name": "WS Jamakizm",
       "regNumber": "TLBAA #223540",
       "category": "Reference",
-      "photo": "https://placehold.co/200x150/5c4a3e/f5efe6?text=WS+Jamakizm"
+      "photo": "cattle-images/WS-Jamakizm-Main.jpg"
     },
     "wt-kid-rock": {
       "name": "WT Kid Rock",
       "regNumber": "TLBAA #REF-KR",
       "category": "Reference",
-      "photo": "https://placehold.co/200x150/4a3b32/f5efe6?text=WT+Kid+Rock"
+      "photo": "cattle-images/WT-Kid-Rock-Main.jpg"
     },
     "mc-mr-big-stuff": {
       "name": "M.C. Mr. Big Stuff",
       "regNumber": "TLBAA #REF-BS",
       "category": "Reference",
-      "photo": "https://placehold.co/200x150/5c4a3e/f5efe6?text=Mr+Big+Stuff"
+      "photo": "cattle-images/MC-Mr-Big-Stuff-Main.jpg"
     }
   },
   "cattle": [
     {
       "id": "lr-cow-01",
-      "name": "Foundation Cow #1 (Summer 2027)",
+      "name": "DW IRON TEST",
       "category": "Cows",
       "sex": "Female",
       "regNumber": "TLBAA #PENDING-2027",
-      "dob": "2023-04-15",
+      "dob": "2024-04-15",
       "forSale": false,
       "price": "",
       "hornTipToTip": "TBD",
       "status": "Arriving Summer 2027",
-      "photo": "https://placehold.co/800x600/3b2f2f/f5efe6?text=Foundation+Cow+%231",
+      "photo": "cattle-images/DW-Iron-Test1.jpg",
       "gallery": [
-        "https://placehold.co/800x600/3b2f2f/f5efe6?text=Foundation+Cow+%231"
+        "cattle-images/DW-Iron-Test1.jpg"
       ],
       "sireId": "",
       "damId": "",
-      "description": "Placeholder for our first foundation Texas Longhorn cow arriving in Edgar, WI in Summer 2027.",
+      "description": "Arriving in Edgar, WI in Summer 2027.",
       "pedigree": {
         "sire": {
           "ref": "drag-iron"
