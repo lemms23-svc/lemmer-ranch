@@ -109,6 +109,7 @@ body {
 .brand:focus-visible,
 .nav-btn:focus-visible,
 .menu-toggle:focus-visible,
+.card-image-link:focus-visible,
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
 .hero-dot:focus-visible,
@@ -300,6 +301,16 @@ body {
   text-decoration: none;
   cursor: pointer;
   border-radius: 3px;
+}
+
+.card-image-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
 .btn-secondary:hover {

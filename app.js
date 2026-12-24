@@ -383,7 +383,9 @@ function renderCard(animal) {
   const photo = escapeHtml(safeImageUrl(animal.photo));
   return `
     <div class="card">
-      <img src="${photo}" alt="${escapeHtml(animal.name)}" loading="lazy" decoding="async" />
+      <button type="button" class="card-image-link" data-animal-id="${escapeHtml(animal.id)}" aria-label="View ${escapeHtml(animal.name)} details">
+        <img src="${photo}" alt="" loading="lazy" decoding="async" />
+      </button>
       <div class="card-body">
         <span class="badge">${escapeHtml(animal.category)}${animal.status ? " • " + escapeHtml(animal.status) : ""}</span>
         <h3>${escapeHtml(animal.name)}</h3>
