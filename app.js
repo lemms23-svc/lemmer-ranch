@@ -268,8 +268,12 @@ function renderHome() {
     </section>
 
     <section class="spotlight-band">
-      <div class="spotlight-circle">
-        <img src="${spotlightPhoto}" alt="Featured Texas Longhorn" />
+      <div class="spotlight-circle${spotlightPhoto ? "" : " spotlight-placeholder"}">
+        ${
+          spotlightPhoto
+            ? `<img src="${escapeHtml(spotlightPhoto)}" alt="Featured Texas Longhorn" />`
+            : `<span>Arriving<br>Summer 2027</span>`
+        }
       </div>
       <h3>Featured Foundation Herd</h3>
       <p>Edgar, Wisconsin (Marathon County) • Arriving Summer 2027</p>
