@@ -220,11 +220,20 @@ function renderPage(page) {
     `;
   } else {
     const list = ranchData.cattle.filter((c) => c.category === page);
+    const isFoundation = page === "Cows" || page === "Heifers";
     main.innerHTML = `
       <h1 style="margin-bottom:16px; color:var(--brand-dark);">${escapeHtml(page)}</h1>
       ${
         list.length === 0
-          ? `<div class="detail-box"><p class="muted">No ${page.toLowerCase()} listed yet.</p></div>`
+          ? `<div class="empty-herd-note">
+              <h3>${isFoundation ? "Foundation Herd Arriving Summer 2027" : `No ${escapeHtml(page)} Listed Yet`}</h3>
+              <p>
+                ${isFoundation
+                  ? "We are currently selecting our foundation Texas Longhorn cattle in Edgar, WI. Check back in Summer 2027 for herd additions, pedigrees, and photos."
+                  : "Check back soon for updates from Lemmer Ranch."}
+              </p>
+              <a class="btn-primary" href="#contact-us">Contact Us</a>
+            </div>`
           : `<div class="grid">${list.map(renderCard).join("")}</div>`
       }
     `;
