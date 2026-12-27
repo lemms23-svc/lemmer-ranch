@@ -58,43 +58,31 @@
   "cattle": [
     {
       "id": "lr-cow-01",
-      "name": "DW IRON TEST",
+      "name": "Foundation Cow #1 (Summer 2027)",
       "category": "Cows",
       "sex": "Female",
-      "regNumber": "TLBAA #PENDING-2027",
-      "dob": "2024-04-15",
+      "regNumber": "TLBAA #PENDING-2027B",
+      "dob": "2024-03-22",
       "forSale": false,
       "price": "",
       "hornTipToTip": "TBD",
       "status": "Arriving Summer 2027",
-      "photo": "cattle-images/DW-Iron-Test1.jpg",
+      "photo": "cattle-images/",
       "gallery": [
-        "cattle-images/DW-Iron-Test1.jpg"
+        "cattle-images/"
       ],
       "sireId": "",
       "damId": "",
-      "description": "Arriving in Edgar, WI in Summer 2027.",
+      "description": "Placeholder for our first foundation Texas Longhorn cow arriving Summer 2027.",
       "pedigree": {
         "sire": {
-          "ref": "drag-iron"
-        },
-        "dam": {
-          "ref": "top-contest"
+          "ref": "wt-kid-rock"
         },
         "ss": {
-          "ref": "ws-jamakizm"
-        },
-        "sd": {
-          "ref": "shining-victory"
+          "ref": "mc-mr-big-stuff"
         },
         "ds": {
-          "ref": "top-caliber"
-        },
-        "dd": {
-          "ref": "dance-contest"
-        },
-        "dss": {
-          "ref": "mc-mr-big-stuff"
+          "ref": "ws-jamakizm"
         }
       }
     },
