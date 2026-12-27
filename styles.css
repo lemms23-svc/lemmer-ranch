@@ -114,7 +114,6 @@ body {
 .btn-secondary:focus-visible,
 .hero-dot:focus-visible,
 .ped-link:focus-visible,
-.subtle-login-btn:focus-visible,
 .close-btn:focus-visible {
   outline: 3px solid #d2b889;
   outline-offset: 3px;
@@ -543,20 +542,6 @@ body {
   text-decoration: underline;
 }
 
-.sep {
-  margin: 0 8px;
-  opacity: 0.65;
-}
-
-.subtle-login-btn {
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-family: Arial, sans-serif;
-  cursor: pointer;
-}
-
 .subtle-login-btn:hover {
   text-decoration: underline;
 }
@@ -567,45 +552,6 @@ body {
 }
 
 /* Admin Modal */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 100;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.modal-content {
-  background: var(--surface);
-  max-width: 680px;
-  width: 100%;
-  padding: 22px;
-  border-radius: 4px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -622,16 +568,6 @@ textarea {
   border: 1px solid var(--border);
   border-radius: 3px;
   margin-top: 3px;
-}
-
-.json-out {
-  background: #222;
-  color: #d4f7d4;
-  padding: 12px;
-  margin-top: 12px;
-  font-size: 0.8rem;
-  overflow-x: auto;
-  border-radius: 4px;
 }
 
 .muted {

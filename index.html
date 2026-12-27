@@ -72,56 +72,10 @@
     <div class="footer-maroon">
       <p class="footer-links">
         <a href="mailto:lemmerranch@gmail.com">Contact</a>
-        <span class="sep">|</span>
-        <button id="loginToggleBtn" class="subtle-login-btn">Cattle Data Helper</button>
       </p>
       <p class="footer-copy">&copy; 2026 Lemmer Ranch</p>
     </div>
   </footer>
-
-  <!-- Public helper for formatting a cattle.json entry; it does not save changes. -->
-  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" aria-hidden="true">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="adminModalTitle">Cattle Data Helper — JSON Snippet</h2>
-        <button id="closeAdminBtn" class="close-btn" aria-label="Close cattle data helper">&times;</button>
-      </div>
-      <p class="muted">
-        This public tool only formats a JSON snippet; it does not save changes to the website. To publish an animal, add the snippet to <code>cattle.json</code> in the repository and publish the update.
-      </p>
-      <form id="adminForm">
-        <div class="form-grid">
-          <label>Name <input type="text" id="aName" required placeholder="e.g., LR Jamakizm Queen" /></label>
-          <label>Category
-            <select id="aCategory">
-              <option>Cows</option>
-              <option>Herd Sire Prospects</option>
-              <option>Heifers</option>
-              <option>Calves</option>
-              <option>Bulls</option>
-              <option>Semen</option>
-            </select>
-          </label>
-          <label>Reg Number <input type="text" id="aReg" placeholder="TLBAA #..." /></label>
-          <label>DOB <input type="date" id="aDob" /></label>
-          <label>Sire ID (for progeny link) <input type="text" id="aSireId" placeholder="e.g., lr-bull-01" /></label>
-          <label>Dam ID (for progeny link) <input type="text" id="aDamId" placeholder="e.g., lr-cow-01" /></label>
-          <label>Photo URL <input type="url" id="aPhoto" placeholder="https://..." /></label>
-          <label>For Sale?
-            <select id="aForSale">
-              <option value="false">No</option>
-              <option value="true">Yes (Shows in Sale Pen)</option>
-            </select>
-          </label>
-        </div>
-        <label style="display:block; margin-top:10px;">
-          Description <textarea id="aDesc" rows="2"></textarea>
-        </label>
-        <button type="submit" class="btn-primary" style="margin-top:12px;">Generate JSON Snippet</button>
-      </form>
-      <pre id="jsonOutput" class="json-out hidden"></pre>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
