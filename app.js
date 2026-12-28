@@ -282,8 +282,15 @@ function renderHome() {
     </section>
 
     <section class="ranch-bio-band">
+      <img
+        class="ranch-bio-photo"
+        src="images/pasture-hero-1.jpg"
+        alt="Texas Longhorn cattle grazing in a pasture"
+        loading="lazy"
+        decoding="async"
+      />
       <div class="ranch-bio-inner">
-        <h2>Our Ranch</h2>
+        <h2>Welcome to Our Ranch</h2>
         <p>
           We are a small family ranch in Central Wisconsin fulfilling a longtime dream of raising registered Texas Longhorn cattle with high-quality genetics, horn growth, color, and rotational grazing efficiency.
         </p>

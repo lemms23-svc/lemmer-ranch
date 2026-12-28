@@ -255,17 +255,20 @@ body {
 /* Our Ranch Bio Section (White Band) */
 .ranch-bio-band {
   background: var(--surface);
-  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: 56px 24px;
 }
 
 .ranch-bio-inner {
-  max-width: 780px;
-  margin: 0 auto;
+  max-width: 1180px;
 }
 
 .ranch-bio-inner h2 {
   font-family: Arial, sans-serif;
-  font-size: 1.6rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
   letter-spacing: 2px;
   color: var(--brand-dark);
@@ -279,6 +282,15 @@ body {
   line-height: 1.7;
   color: var(--ink);
   margin-bottom: 24px;
+}
+
+.ranch-bio-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center bottom;
+  border: 5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Empty Category State */
@@ -673,6 +685,12 @@ textarea {
 
   .detail-top {
     grid-template-columns: 1fr;
+  }
+
+  .ranch-bio-band {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 20px;
   }
 
   .hero-banner,
