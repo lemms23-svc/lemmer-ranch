@@ -37,8 +37,10 @@ function bindEvents() {
     btn.addEventListener("click", () => {
       document.getElementById("mainNav").classList.remove("open");
       const menuToggle = document.getElementById("menuToggle");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
     });
   });
 
@@ -51,7 +53,8 @@ function bindEvents() {
     });
   }
 
-  document.getElementById("app").addEventListener("click", (event) => {
+  const app = document.getElementById("app");
+  app.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
@@ -65,7 +68,7 @@ function bindEvents() {
     if (heroDot) setHeroSlide(Number(heroDot.dataset.heroSlide));
   });
 
-  document.getElementById("app").addEventListener("submit", async (event) => {
+  app.addEventListener("submit", async (event) => {
     if (!(event.target instanceof HTMLFormElement) || !event.target.matches(".contact-form")) return;
     event.preventDefault();
     const contactForm = event.target;
@@ -92,12 +95,11 @@ function bindEvents() {
 
       contactForm.reset();
       status.textContent = "Thanks for reaching out. Your message was sent successfully.";
-      submitButton.disabled = false;
-      submitButton.textContent = "Send Message";
     } catch (error) {
       console.error("Failed to send contact form:", error);
       status.className = "form-error";
       status.textContent = "We couldn't send your message. Please try again or email lemmerranch@gmail.com.";
+    } finally {
       submitButton.disabled = false;
       submitButton.textContent = "Send Message";
     }
@@ -148,7 +150,7 @@ function renderPage(page) {
 
   main.classList.remove("full-bleed");
 
-	if (page === "Contact Us") {
+  if (page === "Contact Us") {
     const successMessage = contactFormSubmitted
       ? `<p class="form-success" role="status">Thanks for reaching out. Your message was sent successfully.</p>`
       : "";
@@ -158,7 +160,7 @@ function renderPage(page) {
         <h1>Contact Lemmer Ranch</h1>
         <p class="meta">Edgar, WI 54426 (Marathon County)</p>
         <p style="margin-bottom: 18px;">
-          Interested in our foundation Texas Longhorn program arriving Summer 2027, or want to connect about bloodlines and availability? Send us a message below.
+          We are a small family ranch in Central Wisconsin fulfilling a longtime dream of raising high-quality genetic Texas Longhorns. Reach out with questions about bloodlines, herd plans, or availability.
         </p>
         ${successMessage}
 
@@ -214,22 +216,22 @@ function renderPage(page) {
       <h1 style="margin-bottom:16px; color:var(--brand-dark);">Sale Pen</h1>
       ${
         forSale.length === 0
-          ? `<div class="detail-box"><p class="muted">No cattle currently listed for sale. Check back after our foundation herd arrives in Summer 2027, or email <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>.</p></div>`
+          ? `<div class="detail-box"><p class="muted">No cattle currently listed for sale. Check back as our herd grows in Summer 2027, or email <a href="mailto:lemmerranch@gmail.com">lemmerranch@gmail.com</a>.</p></div>`
           : `<div class="grid">${forSale.map(renderCard).join("")}</div>`
       }
     `;
   } else {
     const list = ranchData.cattle.filter((c) => c.category === page);
-    const isFoundation = page === "Cows" || page === "Heifers";
+    const isHerdCategory = page === "Cows" || page === "Heifers";
     main.innerHTML = `
       <h1 style="margin-bottom:16px; color:var(--brand-dark);">${escapeHtml(page)}</h1>
       ${
         list.length === 0
           ? `<div class="empty-herd-note">
-              <h3>${isFoundation ? "Foundation Herd Arriving Summer 2027" : `No ${escapeHtml(page)} Listed Yet`}</h3>
+              <h3>${isHerdCategory ? "Herd Additions Arriving Summer 2027" : `No ${escapeHtml(page)} Listed Yet`}</h3>
               <p>
-                ${isFoundation
-                  ? "We are currently selecting our foundation Texas Longhorn cattle in Edgar, WI. Check back in Summer 2027 for herd additions, pedigrees, and photos."
+                ${isHerdCategory
+                  ? "As a small family ranch in Central Wisconsin, we are carefully selecting high-quality genetic Texas Longhorns. Check back in Summer 2027 for updates, pedigrees, and photos."
                   : "Check back soon for updates from Lemmer Ranch."}
               </p>
               <a class="btn-primary" href="#contact-us">Contact Us</a>
@@ -247,9 +249,8 @@ function renderHome() {
   const main = document.getElementById("app");
   main.classList.add("full-bleed");
 
-  const featured = ranchData.cattle.filter((c) => c.category === "Cows").slice(0, 2);
-  const spotlightPhoto = safeImageUrl(featured[0]?.photo) ||
-    "https://placehold.co/600x600/3b2f2f/f5efe6?text=Lemmer+Ranch";
+  const featured = ranchData.cattle.filter((c) => c.category === "Cows");
+  const spotlightPhoto = safeImageUrl(featured[0]?.photo);
 
   main.innerHTML = `
     <section class="hero-banner" id="heroBanner" style="background-image: url('${heroSlides[currentSlide]}');">
@@ -275,16 +276,16 @@ function renderHome() {
             : `<span>Arriving<br>Summer 2027</span>`
         }
       </div>
-      <h3>Featured Foundation Herd</h3>
-      <p>Edgar, Wisconsin (Marathon County) • Arriving Summer 2027</p>
-      <a class="btn-primary" href="#cows">View Foundation Cows</a>
+      <h3>Featured Herd</h3>
+      <p>Edgar, Wisconsin (Marathon County) • Additions Arriving Summer 2027</p>
+      <a class="btn-primary" href="#cows">View Cows</a>
     </section>
 
     <section class="ranch-bio-band">
       <div class="ranch-bio-inner">
         <h2>Our Ranch</h2>
         <p>
-          Located in Edgar, Wisconsin, Lemmer Ranch is dedicated to building a foundation herd of registered Texas Longhorn cattle with an emphasis on proven genetics, horn growth, color, and rotational grazing efficiency.
+          We are a small family ranch in Central Wisconsin fulfilling a longtime dream of raising registered Texas Longhorn cattle with high-quality genetics, horn growth, color, and rotational grazing efficiency.
         </p>
         <a class="btn-primary" href="#contact-us">Contact</a>
       </div>
