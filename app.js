@@ -282,6 +282,13 @@ function renderHome() {
     </section>
 
     <section class="ranch-bio-band">
+      <img
+        class="ranch-bio-photo"
+        src="images/Lemmer-Ranch-Logo.jpg"
+        alt="Lemmer Ranch logo"
+        loading="lazy"
+        decoding="async"
+      />
       <div class="ranch-bio-inner">
         <h2>Welcome to Our Ranch</h2>
         <p>
