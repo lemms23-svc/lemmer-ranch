@@ -282,17 +282,10 @@ function renderHome() {
     </section>
 
     <section class="ranch-bio-band">
-      <img
-        class="ranch-bio-photo"
-        src="images/Lemmer-Ranch-Logo.jpg"
-        alt="Lemmer Ranch brand logo"
-        loading="lazy"
-        decoding="async"
-      />
       <div class="ranch-bio-inner">
         <h2>Welcome to Our Ranch</h2>
         <p>
-          We are a small family ranch in Central Wisconsin fulfilling a longtime dream of raising registered Texas Longhorn cattle with high-quality genetics, horn growth, color, and rotational grazing efficiency.
+          Nestled in the heart of Central Wisconsin, our family is finally living out a lifelong dream. We focus on quality over quantity—raising registered Texas Longhorns with strong genetics, great color, and impressive horn growth on rotationally grazed pastures.
         </p>
         <a class="btn-primary" href="#contact-us">Contact</a>
       </div>
