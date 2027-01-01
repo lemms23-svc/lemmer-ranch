@@ -284,7 +284,7 @@ function renderHome() {
     <section class="ranch-bio-band">
       <img
         class="ranch-bio-photo"
-        src="images/Lemmer%20Ranch%20Brand.jpg"
+        src="images/Lemmer-Ranch-Logo.jpg"
         alt="Lemmer Ranch brand logo"
         loading="lazy"
         decoding="async"
