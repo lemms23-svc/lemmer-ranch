@@ -286,11 +286,10 @@ body {
 
 .ranch-bio-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center bottom;
-  border: 5px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  max-width: 440px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  justify-self: center;
 }
 
 /* Empty Category State */

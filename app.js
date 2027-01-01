@@ -284,8 +284,8 @@ function renderHome() {
     <section class="ranch-bio-band">
       <img
         class="ranch-bio-photo"
-        src="images/pasture-hero-1.jpg"
-        alt="Texas Longhorn cattle grazing in a pasture"
+        src="images/Lemmer%20Ranch%20Brand.jpg"
+        alt="Lemmer Ranch brand logo"
         loading="lazy"
         decoding="async"
       />
